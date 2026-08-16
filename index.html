@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>砂糖的炼金工坊 - 云原神风格3D开放世界</title>
+  <!-- Three.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <!-- 样式表 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ====== 加载界面 ====== -->
+  <div id="loading-screen">
+    <div class="loading-text">正在连接云端服务器...</div>
+    <div class="anemo-spinner"></div>
+    <div class="loading-progress">
+      <div class="loading-progress-bar" id="load-bar"></div>
+    </div>
+  </div>
+
+  <!-- ====== 3D 画布 ====== -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ====== 顶部状态栏 ====== -->
+  <div id="top-hud" class="liquid-glass">
+    <div class="hud-avatar">
+      <img src="assets/images/sucrose_avatar.png" alt="砂糖" id="hud-avatar-img">
+    </div>
+    <div class="hud-info">
+      <div class="hud-name">
+        砂糖
+        <span class="anemo-badge">风</span>
+      </div>
+      <div class="bar-container">
+        <div class="bar-fill hp-bar" id="hp-bar" style="width: 100%"></div>
+      </div>
+      <div class="bar-container">
+        <div class="bar-fill energy-bar" id="energy-bar" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div id="fps-display">60 FPS</div>
+      <div id="latency-display">24ms</div>
+    </div>
+  </div>
+
+  <!-- ====== 云端状态 ====== -->
+  <div id="cloud-status" class="liquid-glass">
+    <div class="cloud-dot"></div>
+    <span id="cloud-text">云端渲染中</span>
+  </div>
+
+  <!-- ====== 甜甜花计数器 ====== -->
+  <div id="flower-counter" class="liquid-glass">
+    <img src="assets/images/sweet_flower.png" alt="甜甜花">
+    <span id="flower-count">0</span>/20
+  </div>
+
+  <!-- ====== 设置按钮 ====== -->
+  <button id="settings-btn" class="liquid-glass" aria-label="设置">⚙️</button>
+
+  <!-- ====== 设置抽屉 ====== -->
+  <div id="settings-drawer">
+    <div class="drawer-title">⚙️ 云端设置</div>
+    <div class="setting-row">
+      <span class="setting-label">画质等级</span>
+      <input type="range" id="quality-slider" min="0.5" max="2" step="0.5" value="1">
+      <span class="setting-value" id="quality-value">中</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">模拟延迟</span>
+      <input type="range" id="latency-slider" min="0" max="300" step="10" value="0">
+      <span class="setting-value" id="latency-value">0ms</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">阴影质量</span>
+      <input type="range" id="shadow-slider" min="512" max="2048" step="512" value="1024">
+      <span class="setting-value" id="shadow-value">1024</span>
+    </div>
+  </div>
+
+  <!-- ====== 左下角虚拟摇杆 ====== -->
+  <div id="joystick-zone">
+    <div class="joystick-base"></div>
+    <div class="joystick-knob" id="joystick-knob"></div>
+  </div>
+
+  <!-- ====== 右下角技能按钮 ====== -->
+  <div id="skill-panel">
+    <button class="skill-btn btn-burst" id="btn-burst" aria-label="元素爆发">
+      <img src="assets/images/burst_icon.png" alt="Q">
+      <div class="cooldown-mask" id="burst-cd"></div>
+    </button>
+    <button class="skill-btn btn-skill" id="btn-skill" aria-label="元素战技">
+      <img src="assets/images/skill_icon.png" alt="E">
+      <div class="cooldown-mask" id="skill-cd"></div>
+      <div class="cd-text" id="skill-cd-text"></div>
+    </button>
+    <button class="skill-btn btn-attack" id="btn-attack" aria-label="普通攻击">
+      <img src="assets/images/attack_icon.png" alt="攻击">
+    </button>
+  </div>
+
+  <!-- ====== 采集提示 ====== -->
+  <div id="interact-hint" class="liquid-glass">
+    <span>🌸</span> 点击采集甜甜花
+  </div>
+
+  <!-- ====== 敌人血条容器 ====== -->
+  <div id="enemy-labels"></div>
+
+  <!-- ====== 游戏脚本 ====== -->
+  <script src="script.js"></script>
+</body>
+</html>
